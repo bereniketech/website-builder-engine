@@ -1,0 +1,836 @@
+# Website Builder Engine — Product Requirements Document (PRD)
+
+## Product Name
+
+**Website Builder Engine (WBE)**
+
+## Product Vision
+
+Create the world’s most advanced AI-native website generation and evolution platform that transforms any combination of user inputs into a fully deployed, editable, adaptive, continuously improving website experience — without requiring users to make design, animation, layout, or technical decisions.
+
+The platform should behave like:
+
+* an AI creative director,
+* AI design system,
+* AI motion studio,
+* AI conversion optimizer,
+* and AI website evolution engine,
+
+combined into one autonomous orchestration layer.
+
+Users should only describe their business, provide inspiration or assets, and receive a live production-ready website that continues improving after deployment.
+
+---
+
+# 1. Product Goals
+
+## Primary Goals
+
+### G1 — One-Shot Website Creation
+
+Generate complete production-quality websites from:
+
+* screenshots
+* URLs
+* videos
+* brand assets
+* vibe words
+* text descriptions
+* business type only
+* animation references
+* or any combination
+
+within seconds.
+
+---
+
+### G2 — Autonomous Design Decisions
+
+Users never:
+
+* select styles
+* choose animation systems
+* pick layouts
+* configure motion
+* choose typography systems
+* structure sections
+
+The engine determines all creative decisions automatically.
+
+---
+
+### G3 — Fully Editable Runtime
+
+Users can:
+
+* click any content
+* modify text
+* swap images
+* adjust colors
+* tweak animations
+* change typography
+* republish instantly
+
+without touching code.
+
+---
+
+### G4 — Continuous Website Evolution
+
+The platform continues improving deployed websites using:
+
+* telemetry
+* interaction analysis
+* conversion optimization
+* A/B testing
+* AI redesign loops
+
+---
+
+### G5 — State-of-the-Art Visual Quality
+
+Generated websites must exceed:
+
+* Framer AI
+* Lovable
+* Durable
+* Wix AI
+* v0
+* Webflow AI
+
+in:
+
+* motion design
+* visual storytelling
+* cinematic interaction
+* typography
+* editorial quality
+* adaptive behavior
+* emotional pacing
+
+---
+
+# 2. Core Product Principles
+
+## P1 — No User Design Decisions
+
+Users should never see:
+
+* “Choose a template”
+* “Select a style”
+* “Pick animations”
+* “Choose sections”
+* “Configure layout”
+
+The engine internally decides all creative direction.
+
+---
+
+## P2 — Design as Intelligence
+
+The platform is not a template system.
+
+It is:
+
+* a design reasoning engine,
+* creative orchestration layer,
+* and adaptive runtime system.
+
+---
+
+## P3 — Websites Are Living Systems
+
+Generated websites are not static outputs.
+
+They continuously:
+
+* adapt,
+* optimize,
+* personalize,
+* and evolve.
+
+---
+
+## P4 — Narrative-Driven Experiences
+
+Websites should feel like:
+
+* films,
+* magazines,
+* product launches,
+* editorials,
+* luxury campaigns,
+* interactive experiences.
+
+Not “landing pages.”
+
+---
+
+# 3. User Personas
+
+## Persona A — Small Business Owner
+
+Needs:
+
+* instant website
+* no design knowledge
+* editable content
+* WhatsApp integration
+* fast deployment
+
+Examples:
+
+* gym owner
+* clinic
+* realtor
+* restaurant
+
+---
+
+## Persona B — Creator / Agency
+
+Needs:
+
+* cinematic websites
+* motion-heavy experiences
+* editable design system
+* rapid iteration
+* premium aesthetics
+
+---
+
+## Persona C — Startup Founder
+
+Needs:
+
+* launch fast
+* premium design
+* responsive UX
+* scalable React architecture
+* high conversion
+
+---
+
+## Persona D — Enterprise Brand Team
+
+Needs:
+
+* adaptive personalization
+* analytics-driven optimization
+* reusable design systems
+* multi-page orchestration
+* design governance
+
+---
+
+# 4. Functional Requirements
+
+# 4.1 Input System
+
+## Supported Input Types
+
+| Type             | Example                        |
+| ---------------- | ------------------------------ |
+| Screenshot       | Competitor homepage screenshot |
+| URL              | Existing website               |
+| Style Image      | Editorial poster               |
+| Video            | Product showcase video         |
+| Brand Assets     | Logo + fonts + colors          |
+| Motion Reference | Motionies URL                  |
+| Vibe Words       | “luxury cinematic dark”        |
+| Text Description | Business pitch                 |
+| Business Type    | “Clinic in Austin”             |
+| Mixed Inputs     | Any combination                |
+
+---
+
+## Input Routing Requirements
+
+The system must:
+
+1. Normalize all inputs
+2. Classify signals
+3. Resolve conflicts
+4. Build unified InputBundle
+
+---
+
+## Signal Categories
+
+| Signal | Description  |
+| ------ | ------------ |
+| A      | Visual       |
+| B      | Research     |
+| C      | Brand Assets |
+| D      | Motion       |
+| E      | Semantic     |
+
+---
+
+## Conflict Resolution Priority
+
+```txt
+Brand Assets
+> Screenshot
+> Vibe Words
+> URL Brand
+> Business Type Defaults
+```
+
+---
+
+# 4.2 Design Intelligence System
+
+## Purpose
+
+Transform raw signals into:
+
+* aesthetic understanding
+* emotional positioning
+* design strategy
+* motion strategy
+* conversion strategy
+
+---
+
+## Required Subsystems
+
+### Brand Strategist Agent
+
+Determines:
+
+* trust vs excitement
+* premium vs accessible
+* luxury vs mass-market
+
+---
+
+### Art Director Agent
+
+Determines:
+
+* typography hierarchy
+* layout rhythm
+* spacing system
+* composition density
+
+---
+
+### Motion Director Agent
+
+Determines:
+
+* animation pacing
+* cinematic intensity
+* interaction density
+* ambient motion
+
+---
+
+### UX Optimizer Agent
+
+Determines:
+
+* CTA placement
+* mobile ergonomics
+* navigation behavior
+* scroll pacing
+
+---
+
+### Conversion Strategist Agent
+
+Determines:
+
+* copy framing
+* urgency
+* trust placement
+* booking flow
+
+---
+
+# 4.3 Style Genome System
+
+## Purpose
+
+Replace rigid “modes” with adaptive style intelligence.
+
+---
+
+## Required Genome Properties
+
+```json
+{
+  "luxury_weight": 0.92,
+  "editorial_weight": 0.48,
+  "motion_density": 0.77,
+  "glassmorphism": 0.61,
+  "ambient_animation": 0.83,
+  "serif_ratio": 0.34,
+  "spacing_scale": "airy",
+  "visual_noise": 0.27,
+  "micro_interaction_density": 0.81
+}
+```
+
+---
+
+## Requirements
+
+The engine must:
+
+* support hybrid aesthetics
+* allow section-level style variation
+* dynamically adjust motion intensity
+* enable adaptive redesign later
+
+---
+
+# 4.4 Website Scene Engine
+
+## Purpose
+
+Replace “sections” with narrative scenes.
+
+---
+
+## Required Scene Types
+
+| Scene          | Purpose                      |
+| -------------- | ---------------------------- |
+| Intrigue       | Capture attention            |
+| Escalation     | Increase emotional intensity |
+| Proof          | Build trust                  |
+| Transformation | Show value                   |
+| Trust          | Reduce hesitation            |
+| Conversion     | Drive action                 |
+
+---
+
+## Requirements
+
+Each scene must define:
+
+* emotional goal
+* visual density
+* motion intensity
+* pacing behavior
+* CTA priority
+
+---
+
+# 4.5 Motion System
+
+## Motion Architecture
+
+### Slot System
+
+| Slot    | Purpose             |
+| ------- | ------------------- |
+| Hero    | Primary interaction |
+| Body    | Section transitions |
+| Ambient | Atmosphere          |
+| Micro   | Hover/interactions  |
+
+---
+
+## Motion Governance
+
+The engine must calculate:
+
+| Metric                      | Purpose              |
+| --------------------------- | -------------------- |
+| Motion Density Score        | Prevent overload     |
+| Cognitive Load Score        | Reduce fatigue       |
+| Device Capability Score     | Scale effects        |
+| Animation Fatigue Threshold | Long-session comfort |
+
+---
+
+## Adaptive Motion Requirements
+
+Low-end devices must:
+
+* reduce blur
+* disable canvas
+* reduce GSAP density
+* simplify transforms
+
+---
+
+# 4.6 Runtime Editing System
+
+# Editing Requirements
+
+Users must be able to:
+
+* click text to edit
+* click colors to modify palette
+* upload replacement images
+* change typography
+* adjust animations
+* preview changes live
+
+---
+
+## Editing Modes
+
+### Inline Editing
+
+Single HTML mode.
+
+### Sidebar Editing
+
+React/Vite mode.
+
+---
+
+## Conversational Editing
+
+Users can say:
+
+* “make this more luxurious”
+* “reduce motion”
+* “make typography more editorial”
+* “increase trust”
+
+The system updates the design graph automatically.
+
+---
+
+# 4.7 Runtime Personalization System
+
+## Requirements
+
+The website must adapt based on:
+
+* device
+* referral source
+* geography
+* engagement depth
+* scroll velocity
+* interaction behavior
+
+---
+
+## Personalization Examples
+
+Instagram traffic:
+
+* stronger visuals
+* shorter copy
+
+Desktop traffic:
+
+* more motion
+* richer layouts
+
+Mobile traffic:
+
+* simplified interactions
+* faster pacing
+
+---
+
+# 4.8 Autonomous Optimization Engine
+
+## Purpose
+
+Continuously improve live websites.
+
+---
+
+## Telemetry Requirements
+
+Track:
+
+* scroll depth
+* rage scrolling
+* hover hesitation
+* CTA interactions
+* abandonment points
+* reread behavior
+
+---
+
+## Optimization Actions
+
+The AI may:
+
+* rewrite headlines
+* reposition CTAs
+* reduce motion
+* adjust pacing
+* change imagery
+* simplify layouts
+
+---
+
+## A/B Testing Requirements
+
+The system must:
+
+* generate variants automatically
+* deploy experiments
+* evaluate conversions
+* keep winning versions
+
+---
+
+# 4.9 Design Memory System
+
+## Purpose
+
+Enable long-term learning.
+
+---
+
+## The system must remember:
+
+| Category                | Examples                   |
+| ----------------------- | -------------------------- |
+| Successful layouts      | High-converting structures |
+| Typography correlations | Serif vs sans performance  |
+| Animation fatigue       | Motion thresholds          |
+| Industry patterns       | Gym vs clinic behavior     |
+| Edit frequency          | Common user changes        |
+
+---
+
+# 4.10 Deployment System
+
+## Deployment Pipeline
+
+```txt
+Build
+ ↓
+Optimization
+ ↓
+Critical CSS extraction
+ ↓
+Image compression
+ ↓
+SEO generation
+ ↓
+Telemetry injection
+ ↓
+Edge deployment
+```
+
+---
+
+## Deployment Targets
+
+* Vercel
+* Netlify
+* Cloudflare Pages
+* Static export
+
+---
+
+# 5. Non-Functional Requirements
+
+# Performance
+
+## Lighthouse Targets
+
+| Metric         | Goal |
+| -------------- | ---- |
+| Performance    | 95+  |
+| Accessibility  | 95+  |
+| SEO            | 100  |
+| Best Practices | 100  |
+
+---
+
+## Animation Targets
+
+* 60 FPS desktop
+* 30 FPS low-end mobile minimum
+
+---
+
+# Scalability
+
+The architecture must support:
+
+* single-page sites
+* multi-page sites
+* enterprise scale systems
+* dynamic personalization
+
+---
+
+# Security
+
+The platform must:
+
+* sanitize uploads
+* isolate runtime editing
+* secure deployment hooks
+* validate generated scripts
+
+---
+
+# Accessibility
+
+Generated websites must:
+
+* support keyboard navigation
+* maintain WCAG contrast
+* support reduced motion preferences
+* provide semantic HTML
+
+---
+
+# 6. System Architecture
+
+# Core Systems
+
+| System              | Responsibility           |
+| ------------------- | ------------------------ |
+| Intelligence System | Brand/design reasoning   |
+| Design System       | Layout/motion generation |
+| Runtime System      | Editing/personalization  |
+| Evolution System    | Learning/optimization    |
+
+---
+
+# High-Level Pipeline
+
+```txt
+Inputs
+ ↓
+Signal Router
+ ↓
+Design Intelligence Graph
+ ↓
+Style Genome
+ ↓
+Scene Composer
+ ↓
+Assembly Engine
+ ↓
+Runtime Layer
+ ↓
+Deployment
+ ↓
+Telemetry
+ ↓
+Optimization Loop
+```
+
+---
+
+# 7. Success Metrics
+
+# Primary Metrics
+
+| Metric                 | Goal                     |
+| ---------------------- | ------------------------ |
+| Time to Website        | < 60 seconds             |
+| User Edits Required    | < 10% of content         |
+| Lighthouse Performance | 95+                      |
+| Conversion Improvement | +20% vs static templates |
+| User Satisfaction      | 90%+                     |
+
+---
+
+# Secondary Metrics
+
+* edit frequency
+* redeploy frequency
+* personalization engagement
+* motion interaction rate
+* AI optimization win rate
+
+---
+
+# 8. Competitive Differentiators
+
+## Compared to Existing Builders
+
+| Competitor | Weakness                  |
+| ---------- | ------------------------- |
+| Framer AI  | Static generation         |
+| Lovable    | Weak motion systems       |
+| Wix AI     | Template-centric          |
+| v0         | Component generation only |
+| Durable    | Low visual sophistication |
+
+---
+
+## Website Builder Engine Advantages
+
+* cinematic motion intelligence
+* adaptive runtime personalization
+* autonomous optimization
+* narrative scene architecture
+* conversational redesign
+* continuous evolution
+* hybrid style genome system
+* AI creative deliberation agents
+
+---
+
+# 9. Risks
+
+| Risk                    | Mitigation                |
+| ----------------------- | ------------------------- |
+| Motion overload         | Motion governance system  |
+| Poor performance        | Adaptive degradation      |
+| Excessive AI randomness | Design law constraints    |
+| Low-end device lag      | Device capability scoring |
+| Animation fatigue       | Runtime telemetry tuning  |
+
+---
+
+# 10. Future Roadmap
+
+# Phase 1
+
+Core generation engine.
+
+# Phase 2
+
+Editable runtime layer.
+
+# Phase 3
+
+Adaptive personalization.
+
+# Phase 4
+
+Autonomous optimization.
+
+# Phase 5
+
+Self-improving design intelligence.
+
+# Phase 6
+
+Multi-user collaborative creative system.
+
+---
+
+# 11. Final Product Definition
+
+The Website Builder Engine is not:
+
+* a template builder,
+* a drag-and-drop editor,
+* or a static AI generator.
+
+It is:
+
+# An autonomous AI-native digital experience operating system
+
+that:
+
+* understands brands,
+* reasons about aesthetics,
+* orchestrates cinematic experiences,
+* adapts to users,
+* learns from behavior,
+* evolves after deployment,
+* and continuously improves itself over time.

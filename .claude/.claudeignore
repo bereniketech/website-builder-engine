@@ -1,0 +1,14 @@
+# Ignore kit and spec from Claude context (too large to load by default)
+.kit/
+.spec/
+
+# Ignore large binary/asset directories
+node_modules/
+.next/
+dist/
+build/
+
+# Ignore environment files with secrets
+.env
+.env.*
+!.env.example

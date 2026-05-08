@@ -1,0 +1,45 @@
+# Environment
+.env
+.env.*
+!.env.example
+
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Build outputs
+dist/
+build/
+.next/
+out/
+.turbo/
+
+# Temp / cache
+.tmp/
+.cache/
+*.tmp
+*.log
+*.swp
+.vercel/
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+
+# Kit and spec (managed separately, not committed)
+.kit/
+.spec/
+
+# TypeScript
+*.tsbuildinfo
+next-env.d.ts

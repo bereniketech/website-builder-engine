@@ -1,0 +1,6 @@
+# Allow only project-config and CLAUDE.md in .claude/
+*
+!CLAUDE.md
+!project-config.md
+!.gitignore
+!.claudeignore
