@@ -1,9 +1,11 @@
-import { NextRequest, NextResponse } from 'next/server';
+import { type NextRequest, NextResponse } from 'next/server';
 import { classify } from '@/engine/classify';
 import { buildCssRoot, getFontUrl, MODE_FONT_PAIRINGS } from '@/engine/modes';
 import { selectSlots } from '@/engine/slots';
 import { generateWebsite } from '@/engine/prompts';
 import { assemble } from '@/engine/assemble';
+import { generateSeoFiles } from '@/engine/seo-files';
+import { generateOgImageSvg, injectOgImage } from '@/engine/og-image';
 import { checkRateLimit } from '@/lib/rate-limit';
 import { generateId } from '@/lib/generate-id';
 import type { InputBundle, DesignSpec } from '@/engine/types';
@@ -79,13 +81,22 @@ export async function POST(request: NextRequest) {
     // Step 3: Generate HTML via Claude
     const rawHtml = await generateWebsite(bundle, spec);
 
-    // Step 4: Post-process (inject edit layer, GSAP, WhatsApp)
-    const finalHtml = assemble(rawHtml, spec);
+    // Step 4: Post-process (SEO, i18n, analytics, minification, etc.)
+    const ogImageSvg = generateOgImageSvg(spec);
+    let finalHtml = assemble(rawHtml, spec);
+
+    // Inject a placeholder og:image using data URL (upload to Blob for production)
+    // Callers can replace this by uploading ogImageSvg to Vercel Blob
+    const ogDataUrl = `data:image/svg+xml;base64,${Buffer.from(ogImageSvg).toString('base64')}`;
+    finalHtml = injectOgImage(finalHtml, ogDataUrl);
+
+    // Step 5: Generate SEO companion files
+    const seoFiles = generateSeoFiles(spec);
 
     const generationId = generateId('gen');
 
     return NextResponse.json(
-      { html: finalHtml, designSpec: spec, generationId },
+      { html: finalHtml, designSpec: spec, generationId, seoFiles, ogImageSvg },
       {
         status: 200,
         headers: {

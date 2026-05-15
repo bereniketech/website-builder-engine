@@ -1,4 +1,4 @@
-import { NextRequest, NextResponse } from 'next/server';
+import { type NextRequest, NextResponse } from 'next/server';
 import { setVercelTokenCookie } from '@/lib/cookie';
 
 const VERCEL_TOKEN_URL = 'https://api.vercel.com/v2/oauth/access_token';

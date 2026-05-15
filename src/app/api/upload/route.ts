@@ -1,4 +1,4 @@
-import { NextRequest, NextResponse } from 'next/server';
+import { type NextRequest, NextResponse } from 'next/server';
 import { put } from '@vercel/blob';
 import { generateId } from '@/lib/generate-id';
 

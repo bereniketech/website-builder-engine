@@ -1,13 +1,14 @@
 import {
-  RawInputs,
-  InputBundle,
-  Signal,
-  StyleMode,
   VIBE_MODE_MAP,
   BUSINESS_DEFAULTS,
-  ResolvedBrand,
-  BusinessContext,
+  type RawInputs,
+  type InputBundle,
+  type Signal,
+  type StyleMode,
+  type ResolvedBrand,
+  type BusinessContext,
 } from '@/engine/types';
+import { resolveI18nConfig } from '@/engine/i18n';
 
 /**
  * Classify raw user inputs into typed signals and resolve an InputBundle.
@@ -75,6 +76,7 @@ export function classify(raw: RawInputs): InputBundle {
     rawInputs: raw,
     resolvedBrand,
     businessContext,
+    i18n: resolveI18nConfig(raw.locale),
   };
 }
 

@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef, DragEvent } from 'react';
+import { useRef, type DragEvent } from 'react';
 
 interface Props {
   label: string;

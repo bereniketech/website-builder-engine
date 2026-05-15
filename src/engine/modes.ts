@@ -1,4 +1,4 @@
-import type { StyleMode, ResolvedBrand } from '@/engine/types';
+import type { StyleMode, ResolvedBrand, I18nConfig } from '@/engine/types';
 
 // ─── CSS Root Contracts ───────────────────────────────────────────────────────
 
@@ -95,8 +95,10 @@ export const MODE_MAX_GSAP_MODULES: Record<StyleMode, number> = {
 /**
  * Build a complete CSS :root { } block string, merging base mode tokens
  * with user brand overrides (Brand Assets signal C takes priority).
+ * When a non-Latin locale is active, prepends the script font to the
+ * --font-heading and --font-body stacks so text renders correctly.
  */
-export function buildCssRoot(mode: StyleMode, brand: ResolvedBrand): string {
+export function buildCssRoot(mode: StyleMode, brand: ResolvedBrand, i18n?: I18nConfig): string {
   const tokens = { ...MODE_CSS_ROOTS[mode] };
 
   // Apply brand overrides
@@ -110,7 +112,12 @@ export function buildCssRoot(mode: StyleMode, brand: ResolvedBrand): string {
     tokens['--font-body'] = `'${brand.fontBody}', sans-serif`;
   }
 
-  // Serialize to CSS string
+  // Prepend script-specific font for non-Latin locales
+  if (i18n?.scriptFont) {
+    tokens['--font-heading'] = buildScriptFontStack(tokens['--font-heading'], i18n.scriptFont);
+    tokens['--font-body'] = buildScriptFontStack(tokens['--font-body'], i18n.scriptFont);
+  }
+
   const declarations = Object.entries(tokens)
     .map(([prop, val]) => `  ${prop}: ${val};`)
     .join('\n');
@@ -120,18 +127,22 @@ export function buildCssRoot(mode: StyleMode, brand: ResolvedBrand): string {
 
 /**
  * Get the Google Fonts URL for a mode, optionally substituting custom fonts
- * if brand assets specify them.
+ * if brand assets specify them. Appends a script-specific fallback font when
+ * the locale requires a non-Latin script (Arabic, Devanagari, CJK, etc.).
  */
-export function getFontUrl(mode: StyleMode, brand: ResolvedBrand): string {
+export function getFontUrl(mode: StyleMode, brand: ResolvedBrand, i18n?: I18nConfig): string {
+  const fonts: string[] = [];
+
   if (!brand.fontHeading && !brand.fontBody) {
-    return MODE_FONT_PAIRINGS[mode].googleFontsUrl;
+    // Use mode default — parse existing URL params to append script font cleanly
+    const base = MODE_FONT_PAIRINGS[mode].googleFontsUrl;
+    if (!i18n?.scriptFontParam) return base;
+    // Append script font to the existing URL
+    return `${base.replace(/&display=swap$/, '')}&family=${i18n.scriptFontParam}&display=swap`;
   }
 
-  // Build custom font URL
-  const fonts: string[] = [];
   const heading = brand.fontHeading ?? MODE_FONT_PAIRINGS[mode].heading;
   const body = brand.fontBody ?? MODE_FONT_PAIRINGS[mode].body;
-
   const headingParam = heading.replace(/ /g, '+');
   const bodyParam = body.replace(/ /g, '+');
 
@@ -142,5 +153,19 @@ export function getFontUrl(mode: StyleMode, brand: ResolvedBrand): string {
     fonts.push(`family=${bodyParam}:wght@400;500`);
   }
 
+  // Append script-specific font for non-Latin locales
+  if (i18n?.scriptFontParam) {
+    fonts.push(`family=${i18n.scriptFontParam}`);
+  }
+
   return `https://fonts.googleapis.com/css2?${fonts.join('&')}&display=swap`;
+}
+
+/**
+ * Build CSS font-family stacks that include the script font as a fallback.
+ * Called by buildCssRoot when a non-Latin locale is active.
+ */
+export function buildScriptFontStack(baseFontCss: string, scriptFont: string): string {
+  // e.g. "'Inter', sans-serif" → "'Noto Sans Arabic', 'Inter', sans-serif"
+  return baseFontCss.replace(/^(["'][^"']+["'])/, `'${scriptFont}', $1`);
 }

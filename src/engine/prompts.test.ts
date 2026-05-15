@@ -21,6 +21,7 @@ const mockBundle: InputBundle = {
   rawInputs: { businessType: 'restaurant', businessName: "Joe's Bistro" },
   resolvedBrand: {},
   businessContext: { type: 'restaurant', name: "Joe's Bistro" },
+  i18n: { locale: 'en-US', language: 'en', direction: 'ltr', ogLocale: 'en_US' },
 };
 
 const mockSpec: DesignSpec = {

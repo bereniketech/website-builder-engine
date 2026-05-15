@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, KeyboardEvent } from 'react';
+import { useState, type KeyboardEvent } from 'react';
 
 const SUGGESTED_VIBES = ['luxury', 'minimal', 'bold', 'cinematic', 'professional', 'modern', 'dark', 'clean', 'elegant', 'brutal'];
 

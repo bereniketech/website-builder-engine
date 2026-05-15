@@ -4,7 +4,8 @@ import type { DesignSpec, InputBundle } from './types';
 
 const mockBundle: InputBundle = {
   signals: [], styleMode: 'standard', conflictLog: [],
-  rawInputs: {}, resolvedBrand: {}, businessContext: { type: 'restaurant' }
+  rawInputs: {}, resolvedBrand: {}, businessContext: { type: 'restaurant' },
+  i18n: { locale: 'en-US', language: 'en', direction: 'ltr', ogLocale: 'en_US' },
 };
 
 const mockSpec: DesignSpec = {

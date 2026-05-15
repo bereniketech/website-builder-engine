@@ -1,5 +1,5 @@
 import { cookies } from 'next/headers';
-import { NextRequest, NextResponse } from 'next/server';
+import type { NextRequest, NextResponse } from 'next/server';
 
 export const VERCEL_TOKEN_COOKIE = 'vercel_token';
 const COOKIE_MAX_AGE = 8 * 60 * 60; // 8 hours in seconds

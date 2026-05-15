@@ -9,6 +9,7 @@ const mockBundle: InputBundle = {
   rawInputs: { businessType: 'restaurant', vibeWords: ['luxury'] },
   resolvedBrand: {},
   businessContext: { type: 'restaurant' },
+  i18n: { locale: 'en-US', language: 'en', direction: 'ltr', ogLocale: 'en_US' },
 };
 
 describe('selectSlots()', () => {
